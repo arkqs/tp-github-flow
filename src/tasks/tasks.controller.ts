@@ -7,8 +7,10 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  Query,
+  ParseBoolPipe,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiQuery } from '@nestjs/swagger';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
@@ -27,9 +29,10 @@ export class TasksController {
 
   @ApiOperation({ summary: 'Récupérer toutes les tâches' })
   @ApiResponse({ status: 200, description: 'Liste des tâches' })
+  @ApiQuery({ name: 'done', required: false, description: 'Filtrer par statut de la tâche' })
   @Get()
-  findAll() {
-    return this.tasksService.findAll();
+  findAll(@Query('done', new ParseBoolPipe({ optional: true })) done?: boolean) {
+    return this.tasksService.findAll(done);
   }
 
   @ApiOperation({ summary: 'Récupérer une tâche par ID' })

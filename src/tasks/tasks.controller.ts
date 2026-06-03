@@ -29,7 +29,7 @@ export class TasksController {
 
   @ApiOperation({ summary: 'Récupérer toutes les tâches' })
   @ApiResponse({ status: 200, description: 'Liste des tâches' })
-  @ApiQuery({ name: 'done', required: false, description: 'Filtrer par statut de la tâche' })
+  @ApiQuery({ name: 'done', required: false, description: 'Filtrer par l\'avancement de la tâche' })
   @Get()
   findAll(@Query('done', new ParseBoolPipe({ optional: true })) done?: boolean) {
     return this.tasksService.findAll(done);
